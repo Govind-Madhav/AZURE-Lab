@@ -1,8 +1,8 @@
 ﻿Repository: AZURE-Lab
 Source folder: E:\My projects\AZURE Lab
-Date: 2026-11-20 21:14:20
+Date: 2026-11-20 21:29:41
 
 Environment and credential files (restore to this exact repository-relative path):
 
 
-Each path is relative to this repository root. Do not rename it unless an application's setup instructions require a copy.
+Each path is relative to this repository root.
