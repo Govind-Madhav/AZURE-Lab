@@ -1,0 +1,10 @@
+customer_id,first_name,last_name,email,city,country,signup_date
+CUST001,Alex,Morgan,alex.morgan@example.com,Seattle,USA,2025-01-15
+CUST002,Beatriz,Santos,beatriz.santos@example.com,Chicago,USA,2025-02-20
+CUST003,Charlie,Chen,charlie.chen@example.com,New York,USA,2025-03-10
+CUST004,Diana,Prince,diana.prince@example.com,San Francisco,USA,2025-04-05
+CUST005,Ethan,Hunt,ethan.hunt@example.com,Austin,USA,2025-05-12
+CUST006,Fiona,Gallagher,fiona.g@example.com,Boston,USA,2025-06-18
+CUST007,George,Clark,george.clark@example.com,Denver,USA,2025-07-22
+CUST008,Hannah,Abbott,hannah.a@example.com,Miami,USA,2025-08-01
+CUST009,Ian,Wright,ian.wright@example.com,Los Angeles,USA,2025-08-14

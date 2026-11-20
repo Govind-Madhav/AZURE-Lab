@@ -1,0 +1,11 @@
+transaction_id,customer_id,product_name,category,quantity,unit_price,total_amount,transaction_date,payment_method,city
+TXN10001,CUST001,Wireless Noise-Canceling Headphones,Electronics,2,149.99,299.98,2026-08-25 10:15:30,Credit Card,Seattle
+TXN10002,CUST002,Ergonomic Office Chair,Furniture,1,249.50,249.50,2026-08-25 11:22:14,PayPal,Chicago
+TXN10003,CUST003,Stainless Steel Water Bottle,Home & Kitchen,3,19.99,59.97,2026-08-26 09:05:45,Debit Card,New York
+TXN10004,CUST004,4K Ultra HD Smart Monitor,Electronics,1,389.00,389.00,2026-08-26 14:40:12,Credit Card,San Francisco
+TXN10005,CUST005,Mechanical Gaming Keyboard,Electronics,1,89.95,89.95,2026-08-27 08:30:00,Apple Pay,Austin
+TXN10006,CUST001,Standing Desk Converter,Furniture,1,199.00,199.00,2026-08-27 16:15:22,Credit Card,Seattle
+TXN10007,CUST006,USB-C Multi-Port Hub,Electronics,2,34.50,69.00,2026-08-28 12:10:05,PayPal,Boston
+TXN10008,CUST007,Organic Coffee Beans 1kg,Grocery,4,22.00,88.00,2026-08-28 15:45:50,Debit Card,Denver
+TXN10009,CUST008,Bluetooth Portable Speaker,Electronics,1,59.99,59.99,2026-08-29 11:00:18,Credit Card,Miami
+TXN10010,CUST009,Adjustable Desk Lamp LED,Home & Kitchen,2,29.95,59.90,2026-08-29 17:35:40,Google Pay,Los Angeles

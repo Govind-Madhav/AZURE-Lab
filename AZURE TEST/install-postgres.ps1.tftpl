@@ -1,0 +1,75 @@
+$logPath = "C:\temp\install-postgres.log"
+New-Item -ItemType Directory -Force -Path C:\temp | Out-Null
+Start-Transcript -Path $logPath -Append
+
+Write-Output "Starting Chocolatey and PostgreSQL installation..."
+
+try {
+    # 1. Install Chocolatey
+    Write-Output "Installing Chocolatey..."
+    Set-ExecutionPolicy Bypass -Scope Process -Force
+    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
+    $installScript = (New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1')
+    Invoke-Expression $installScript
+
+    # Refresh environment path to make sure 'choco' is available immediately
+    $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+
+    if (Get-Command choco -ErrorAction SilentlyContinue) {
+        Write-Output "Chocolatey installed successfully."
+    } else {
+        Write-Output "Chocolatey installation failed."
+        Stop-Transcript
+        exit 1
+    }
+
+    # 2. Install PostgreSQL using Chocolatey
+    Write-Output "Installing PostgreSQL..."
+    # We pass the password and port via package parameters
+    & choco install postgresql -y --params '/Password:${postgres_password} /Port:${postgres_port}'
+
+    Write-Output "Waiting for installation to complete and service to start..."
+    Start-Sleep -Seconds 60
+
+    # 3. Locate PostgreSQL Data Directory
+    $dataDir = Get-ChildItem -Path "C:\Program Files\PostgreSQL" -Filter "data" -Recurse | Select-Object -First 1 -ExpandProperty FullName
+    if ($dataDir) {
+        Write-Output "PostgreSQL Data Directory found at: $dataDir"
+
+        # Update postgresql.conf to listen on all network interfaces
+        $confPath = Join-Path $dataDir "postgresql.conf"
+        if (Test-Path $confPath) {
+            Write-Output "Configuring postgresql.conf to listen on all interfaces..."
+            (Get-Content $confPath) -replace "#listen_addresses = 'localhost'", "listen_addresses = '*'" | Set-Content $confPath
+        }
+
+        # Update pg_hba.conf to allow all remote IP connections using scram-sha-256 password authentication
+        $hbaPath = Join-Path $dataDir "pg_hba.conf"
+        if (Test-Path $hbaPath) {
+            Write-Output "Configuring pg_hba.conf to allow remote connection access..."
+            Add-Content $hbaPath "`nhost all all 0.0.0.0/0 scram-sha-256"
+        }
+    } else {
+        Write-Output "WARNING: PostgreSQL data directory not found. Configuration files could not be modified."
+    }
+
+    # 4. Open Port in Windows Defender Firewall
+    Write-Output "Opening port ${postgres_port} in Windows Defender Firewall..."
+    New-NetFirewallRule -Name "PostgreSQL" -DisplayName "PostgreSQL" -Direction Inbound -Action Allow -Protocol TCP -LocalPort ${postgres_port} -Force
+
+    # 5. Restart the PostgreSQL Service to apply configuration changes
+    Write-Output "Restarting PostgreSQL Service..."
+    $service = Get-Service -Name "postgresql*" | Select-Object -First 1
+    if ($service) {
+        Restart-Service -Name $service.Name -Force
+        Write-Output "PostgreSQL Service ($($service.Name)) restarted successfully."
+    } else {
+        Write-Output "WARNING: PostgreSQL Service not found."
+    }
+
+    Write-Output "Installation and configuration completed successfully!"
+} catch {
+    Write-Error $_
+} finally {
+    Stop-Transcript
+}
